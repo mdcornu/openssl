@@ -58,21 +58,14 @@ static ml_dsa_poly_ntt_fn poly_ntt_impl = ossl_ml_dsa_poly_ntt_scalar;
 static ml_dsa_poly_ntt_inverse_fn poly_ntt_inverse_impl = poly_ntt_inverse_scalar;
 static ml_dsa_poly_ntt_mult_fn poly_ntt_mult_impl = poly_ntt_mult_scalar;
 
-static ml_dsa_poly_bits_fn poly_high_bits_32_impl =
-    ml_dsa_poly_high_bits_32_scalar;
-static ml_dsa_poly_bits_fn poly_high_bits_88_impl =
-    ml_dsa_poly_high_bits_88_scalar;
-static ml_dsa_poly_bits_fn poly_low_bits_32_impl =
-    ml_dsa_poly_low_bits_32_scalar;
-static ml_dsa_poly_bits_fn poly_low_bits_88_impl =
-    ml_dsa_poly_low_bits_88_scalar;
-static ml_dsa_poly_hint_fn poly_make_hint_32_impl =
-    ml_dsa_poly_make_hint_32_scalar;
-static ml_dsa_poly_hint_fn poly_make_hint_88_impl =
-    ml_dsa_poly_make_hint_88_scalar;
+static ml_dsa_poly_bits_fn poly_high_bits_32_impl = ml_dsa_poly_high_bits_32_scalar;
+static ml_dsa_poly_bits_fn poly_high_bits_88_impl = ml_dsa_poly_high_bits_88_scalar;
+static ml_dsa_poly_bits_fn poly_low_bits_32_impl = ml_dsa_poly_low_bits_32_scalar;
+static ml_dsa_poly_bits_fn poly_low_bits_88_impl = ml_dsa_poly_low_bits_88_scalar;
+static ml_dsa_poly_hint_fn poly_make_hint_32_impl = ml_dsa_poly_make_hint_32_scalar;
+static ml_dsa_poly_hint_fn poly_make_hint_88_impl = ml_dsa_poly_make_hint_88_scalar;
 static ml_dsa_poly_chknorm_fn poly_chknorm_impl = ml_dsa_poly_chknorm_scalar;
-static ml_dsa_poly_chknorm_fn poly_chknorm_signed_impl =
-    ml_dsa_poly_chknorm_signed_scalar;
+static ml_dsa_poly_chknorm_fn poly_chknorm_signed_impl = ml_dsa_poly_chknorm_signed_scalar;
 
 static CRYPTO_ONCE ml_dsa_once = CRYPTO_ONCE_STATIC_INIT;
 

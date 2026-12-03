@@ -101,7 +101,7 @@ static int test_poly_chknorm_midpoint(void)
     return TEST_uint_eq(
                ml_dsa_poly_chknorm_scalar(p.coeff, ML_DSA_Q_MINUS1_DIV2 + 1), 1)
         && TEST_uint_eq(
-               ossl_ml_dsa_poly_chknorm(&p, ML_DSA_Q_MINUS1_DIV2 + 1), 1);
+            ossl_ml_dsa_poly_chknorm(&p, ML_DSA_Q_MINUS1_DIV2 + 1), 1);
 }
 
 /*
@@ -197,7 +197,7 @@ static int test_poly_rounding_avx2(void)
         uint32_t base;
 
         for (base = 0; base < ML_DSA_Q;
-                base += ML_DSA_NUM_POLY_COEFFICIENTS) {
+            base += ML_DSA_NUM_POLY_COEFFICIENTS) {
             for (i = 0; i < ML_DSA_NUM_POLY_COEFFICIENTS; i++) {
                 uint32_t value = base + (uint32_t)i;
 
@@ -265,9 +265,9 @@ static int test_poly_make_hint_avx2(void)
                 value = ML_DSA_Q - 1;
             w.coeff[i] = (uint32_t)value;
             ct0.coeff[i] = (i % 3 == 0) ? 0
-                : ((i % 3 == 1) ? 1 : ML_DSA_Q - 1);
+                                        : ((i % 3 == 1) ? 1 : ML_DSA_Q - 1);
             cs2.coeff[i] = (i % 5 == 0) ? 0
-                : ((i % 5 == 1) ? 1 : ML_DSA_Q - 1);
+                                        : ((i % 5 == 1) ? 1 : ML_DSA_Q - 1);
         }
 
         for (iteration = 0; iteration <= 256; iteration++) {

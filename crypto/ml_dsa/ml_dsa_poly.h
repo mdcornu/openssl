@@ -171,11 +171,69 @@ void ossl_ml_dsa_poly_make_hint_88_avx2(const uint32_t *ct0, const uint32_t *cs2
     const uint32_t *w, uint32_t *out);
 #endif
 
+/**
+ * @brief Compute HighBits of each polynomial coefficient.
+ *
+ * Implements FIPS 204, Algorithm 37, coefficient-wise, dispatching to the
+ * fastest available implementation for the given gamma2.
+ *
+ * @param in Input polynomial with coefficients in [0, ML_DSA_Q).
+ * @param gamma2 Either (ML_DSA_Q - 1)/32 or (ML_DSA_Q - 1)/88.
+ * @param out Output polynomial of high parts. May equal in.
+ */
 void ossl_ml_dsa_poly_high_bits(const POLY *in, uint32_t gamma2, POLY *out);
+
+/**
+ * @brief Compute LowBits of each polynomial coefficient.
+ *
+ * Implements FIPS 204, Algorithm 38, coefficient-wise, dispatching to the
+ * fastest available implementation for the given gamma2.
+ *
+ * @param in Input polynomial with coefficients in [0, ML_DSA_Q).
+ * @param gamma2 Either (ML_DSA_Q - 1)/32 or (ML_DSA_Q - 1)/88.
+ * @param out Output polynomial of signed low parts in [-gamma2, gamma2],
+ *            stored as two's-complement bit patterns. May equal in.
+ */
 void ossl_ml_dsa_poly_low_bits(const POLY *in, uint32_t gamma2, POLY *out);
+
+/**
+ * @brief Compute MakeHint for each polynomial coefficient.
+ *
+ * Implements FIPS 204, Algorithm 39, as the coefficient-wise comparison
+ * HighBits(w - cs2) != HighBits(w - cs2 + ct0), dispatching to the fastest
+ * available implementation for the given gamma2.
+ *
+ * @param ct0 Input c*t0 polynomial with coefficients in [0, ML_DSA_Q).
+ * @param cs2 Input c*s2 polynomial with coefficients in [0, ML_DSA_Q).
+ * @param w Input w polynomial with coefficients in [0, ML_DSA_Q).
+ * @param gamma2 Either (ML_DSA_Q - 1)/32 or (ML_DSA_Q - 1)/88.
+ * @param out Output polynomial of hints, each either 0 or 1.
+ */
 void ossl_ml_dsa_poly_make_hint(const POLY *ct0, const POLY *cs2,
     const POLY *w, uint32_t gamma2, POLY *out);
+
+/**
+ * @brief Check the infinity norm of a canonical polynomial.
+ *
+ * Magnitudes follow abs_mod_prime(). All coefficients are scanned,
+ * regardless of the result.
+ *
+ * @param p Input polynomial with coefficients in [0, ML_DSA_Q).
+ * @param bound Exclusive upper bound on the computed magnitudes.
+ * @returns 1 if any magnitude is greater than or equal to bound, or 0 otherwise.
+ */
 uint32_t ossl_ml_dsa_poly_chknorm(const POLY *p, uint32_t bound);
+
+/**
+ * @brief Check the infinity norm of a signed polynomial.
+ *
+ * All coefficients are scanned, regardless of the result.
+ *
+ * @param p Input polynomial of signed coefficients, stored as
+ *          two's-complement bit patterns.
+ * @param bound Exclusive norm bound; the magnitude of INT32_MIN is 2^31.
+ * @returns 1 if any magnitude is greater than or equal to bound, or 0 otherwise.
+ */
 uint32_t ossl_ml_dsa_poly_chknorm_signed(const POLY *p, uint32_t bound);
 
 static ossl_inline ossl_unused void
