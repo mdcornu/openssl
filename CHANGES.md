@@ -33,6 +33,11 @@ OpenSSL 4.2
 
 ### Changes between 4.1 and 4.2 [xx XXX xxxx]
 
+ * Improved ML-DSA signing and verification performance on x86_64 systems
+   with AVX2 support.
+
+   *Marcel Cornu and Tomasz Kantecki*
+
  * Added parameter name pointers for faster `OSSL_PARAM` decoding.
 
    *Dr Paul Dale*
